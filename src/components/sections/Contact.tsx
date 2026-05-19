@@ -51,7 +51,7 @@ export function Contact() {
             viewport={{ once: true, margin: "-60px" }}
           >
             <p className="text-base text-white/60 leading-relaxed mb-8">
-              I’m always open to exciting opportunities, freelance projects, and meaningful connections. Feel free to reach out — I’d love to connect!
+              I&apos;m always open to exciting opportunities, freelance projects, and meaningful connections. Feel free to reach out — I&apos;d love to connect!
             </p>
 
             <motion.div

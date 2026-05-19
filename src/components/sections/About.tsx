@@ -32,10 +32,10 @@ export function About() {
             />
             <div className="space-y-5 text-white/65 leading-relaxed">
               <p className="text-base lg:text-lg">
-  I'm a <strong className="text-amber-300 font-semibold">Data Engineer</strong> who
+  I&apos;m a <strong className="text-amber-300 font-semibold">Data Engineer</strong> who
   enjoys the full journey of data — from building reliable pipelines to visualizing
   insights that drive real decisions. Currently crafting production-grade lakehouse
-  solutions at a startup, I bring engineering rigour and an analyst's curiosity to
+  solutions at a startup, I bring engineering rigour and an analyst&apos;s curiosity to
   everything I work on.
 </p>
 <p className="text-base lg:text-lg">
@@ -45,7 +45,7 @@ export function About() {
   and Python.
 </p>
 <p className="text-base lg:text-lg">
-  Outside the terminal, I've spent a decade practising
+  Outside the terminal, I&apos;ve spent a decade practising
   <strong className="text-white font-medium"> Bharatanatyam</strong> and have competed
   in state-level theatre — two pursuits that have quietly shaped how I approach my work:
   with precision, storytelling, and the discipline to see complex things through.
