@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── FONTS (self-hosted via @next/font or CDN fallback) ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── CSS VARIABLES ── */
+:root {
+  --font-clash: "Syne", sans-serif;
+  --font-satoshi: "DM Sans", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+
+  /* Light theme */
+  --bg: 245 242 238;
+  --surface: 255 255 255;
+  --surface2: 240 237 233;
+  --ink: 20 20 40;
+  --ink-muted: 100 100 120;
+  --border-rgb: 220 215 208;
+  --nav-bg: 245 242 238;
+  --accent-rgb: 255 107 53;
+}
+
+.dark {
+  --bg: 10 10 18;
+  --surface: 18 18 30;
+  --surface2: 24 24 38;
+  --ink: 240 240 252;
+  --ink-muted: 140 140 165;
+  --border-rgb: 40 40 65;
+  --nav-bg: 10 10 18;
+}
+
+/* ── BASE ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-satoshi);
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--border-rgb)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.7); }
+
+/* ── SELECTION ── */
+::selection { background: rgba(var(--accent-rgb), 0.25); color: rgb(var(--ink)); }
+
+/* ── CURSOR GLOW ── */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* ── GRADIENT TEXT ── */
+.gradient-text {
+  background: linear-gradient(135deg, rgb(var(--ink)) 0%, rgba(var(--accent-rgb), 1) 60%, rgb(78 205 196) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── ANIMATED GRADIENT BG ── */
+.animated-gradient-bg {
+  background: linear-gradient(
+    -45deg,
+    rgb(var(--bg)),
+    rgba(var(--accent-rgb), 0.06),
+    rgba(78, 205, 196, 0.06),
+    rgb(var(--bg))
+  );
+  background-size: 400% 400%;
+  animation: gradientBg 12s ease infinite;
+}
+
+@keyframes gradientBg {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(var(--surface), 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--border-rgb), 0.5);
+}
+
+/* ── NOISE OVERLAY ── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--border-rgb), 1), transparent);
+}
+
+/* ── SKILL CHIP HOVER ── */
+.skill-chip {
+  transition: all 0.2s ease;
+}
+.skill-chip:hover {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  color: rgb(var(--accent-rgb));
+  background: rgba(var(--accent-rgb), 0.06);
+  transform: translateY(-2px);
+}
+
+/* ── FOCUS ── */
+:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
